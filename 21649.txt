@@ -1,0 +1,30 @@
+QwenLM/qwen-code PR #21649  |  BEFORE  |  Linux aarch64  |  Node v22.24.0
+Code 1d0017381a12   Tests bb2467cd03ea   CWD packages/core
+$ ../../node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism --coverage=false src/services/sessionService.title-sidecar.test.ts
+
+[Vitest output excerpt]
+ RUN  v3.2.7 $CHECKOUT/packages/core
+ ❯ src/services/sessionService.title-sidecar.test.ts (16 tests | 1 failed) 884ms
+   × SessionService - title sidecar fallback > listSessions({ forCatalog: true }) skips transient .title.json EMFILE rows into retryFilenames while advancing pagination cursor (R3-28) 33ms
+Error: EIO
+ ❯ src/services/sessionService.title-sidecar.test.ts:526:27
+    525|         injectedError = code
+    526|           ? Object.assign(new Error(code), { code })
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)
+   Start at  15:42:12
+   Duration  6.73s (transform 4.06s, setup 26ms, collect 5.57s, tests 884ms, environment 0ms, prepare 35ms)
+Exit code 1
+
+QwenLM/qwen-code PR #21649  |  AFTER  |  Linux aarch64  |  Node v22.24.0
+Code bb2467cd03ea   Tests bb2467cd03ea   CWD packages/core
+$ ../../node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism --coverage=false src/services/sessionService.title-sidecar.test.ts
+
+[Vitest output excerpt]
+ RUN  v3.2.7 $CHECKOUT/packages/core
+ ✓ src/services/sessionService.title-sidecar.test.ts (16 tests) 816ms
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  15:42:19
+   Duration  5.80s (transform 3.43s, setup 22ms, collect 4.74s, tests 816ms, environment 0ms, prepare 31ms)
+Exit code 0

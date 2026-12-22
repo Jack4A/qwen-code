@@ -1,0 +1,30 @@
+QwenLM/qwen-code PR #21650  |  BEFORE  |  Linux aarch64  |  Node v22.24.0
+Code 3f60868931ee   Tests 7e4178718184   CWD packages/core
+$ ../../node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism --coverage=false src/tools/agent/agent.test.ts
+
+[Vitest output excerpt]
+ RUN  v3.2.7 $CHECKOUT/packages/core
+ ❯ src/tools/agent/agent.test.ts (444 tests | 1 failed) 4968ms
+   × AgentTool > Fork dispatch (subagent_type: "fork") > adds the execution restriction only when fork_tools is supplied 18ms
+AssertionError: expected '<fork-boilerplate>\nSTOP. READ THIS F…' to contain '4. Use only the tools allowed'
+- 4. Use only the tools allowed
++ 4. USE your tools directly: Bash, Read, Write, etc.
++ You may execute only tools matched by this allowlist: ["read_file","mcp__github"].
+ Test Files  1 failed (1)
+      Tests  1 failed | 443 passed (444)
+   Start at  15:43:13
+   Duration  15.76s (transform 7.37s, setup 25ms, collect 10.35s, tests 4.97s, environment 0ms, prepare 45ms)
+Exit code 1
+
+QwenLM/qwen-code PR #21650  |  AFTER  |  Linux aarch64  |  Node v22.24.0
+Code 7e4178718184   Tests 7e4178718184   CWD packages/core
+$ ../../node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism --coverage=false src/tools/agent/agent.test.ts
+
+[Vitest output excerpt]
+ RUN  v3.2.7 $CHECKOUT/packages/core
+ ✓ src/tools/agent/agent.test.ts (444 tests) 5184ms
+ Test Files  1 passed (1)
+      Tests  444 passed (444)
+   Start at  15:43:29
+   Duration  16.27s (transform 7.60s, setup 23ms, collect 10.65s, tests 5.18s, environment 0ms, prepare 48ms)
+Exit code 0

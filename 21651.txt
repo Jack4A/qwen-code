@@ -1,0 +1,33 @@
+QwenLM/qwen-code PR #21651  |  BEFORE  |  Linux aarch64  |  Node v22.24.0
+Code 1d0017381a12   Tests 2cad9afbbf4c   CWD packages/core
+$ ../../node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism --coverage=false src/utils/envVarResolver.test.ts
+
+[Vitest output excerpt]
+ RUN  v3.2.7 $CHECKOUT/packages/core
+ ❯ src/utils/envVarResolver.test.ts (36 tests | 1 failed) 19ms
+   × exec hook environment expansion > escapes variable references in executable paths and arguments in one pass 12ms
+AssertionError: expected { type: 'command', …(5) } to match object { …(4) }
+-     "$HOME",
+-     "${HOME}",
++     "$home",
++     "$home",
+-   "command": "C:\\Users\\me\\$HOME\\tool.exe",
++   "command": "C:\\Users\\me\\$home\\tool.exe",
+ Test Files  1 failed (1)
+      Tests  1 failed | 35 passed (36)
+   Start at  15:41:41
+   Duration  336ms (transform 84ms, setup 30ms, collect 64ms, tests 19ms, environment 0ms, prepare 42ms)
+Exit code 1
+
+QwenLM/qwen-code PR #21651  |  AFTER  |  Linux aarch64  |  Node v22.24.0
+Code 2cad9afbbf4c   Tests 2cad9afbbf4c   CWD packages/core
+$ ../../node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism --coverage=false src/utils/envVarResolver.test.ts
+
+[Vitest output excerpt]
+ RUN  v3.2.7 $CHECKOUT/packages/core
+ ✓ src/utils/envVarResolver.test.ts (36 tests) 9ms
+ Test Files  1 passed (1)
+      Tests  36 passed (36)
+   Start at  15:41:42
+   Duration  323ms (transform 83ms, setup 20ms, collect 71ms, tests 9ms, environment 0ms, prepare 31ms)
+Exit code 0

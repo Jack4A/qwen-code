@@ -1,0 +1,34 @@
+QwenLM/qwen-code PR #21646  |  BEFORE  |  Linux aarch64  |  Node v22.24.0
+Code 3f60868931ee   Tests 6faf4542809e   CWD packages/core
+$ ../../node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism --coverage=false src/code-mode/code-mode.test.ts src/tools/read-file.code-mode.test.ts src/tools/read-file.test.ts
+
+[Vitest output excerpt]
+ RUN  v3.2.7 $CHECKOUT/packages/core
+ ❯ src/code-mode/code-mode.test.ts (110 tests | 2 failed) 36676ms
+ ❯ src/tools/read-file.test.ts (160 tests | 2 failed) 411ms
+   × ReadFileTool > reads the following page at the returned zero-based offset 37ms
+ ❯ src/tools/read-file.code-mode.test.ts (7 tests | 7 failed) 51ms
+   × Code Mode text pages > reassembles exact JSON across 'line limit' 29ms
+     → Missing raw text
+   × Code Mode text pages > reassembles exact JSON across 'CRLF and whitespace' 3ms
+Error: Missing raw text
+ Test Files  3 failed (3)
+      Tests  11 failed | 266 passed (277)
+   Start at  15:44:04
+   Duration  51.38s (transform 10.62s, setup 46ms, collect 13.35s, tests 37.14s, environment 0ms, prepare 126ms)
+Exit code 1
+
+QwenLM/qwen-code PR #21646  |  AFTER  |  Linux aarch64  |  Node v22.24.0
+Code 6faf4542809e   Tests 6faf4542809e   CWD packages/core
+$ ../../node_modules/.bin/vitest run --maxWorkers=1 --no-file-parallelism --coverage=false src/code-mode/code-mode.test.ts src/tools/read-file.code-mode.test.ts src/tools/read-file.test.ts
+
+[Vitest output excerpt]
+ RUN  v3.2.7 $CHECKOUT/packages/core
+ ✓ src/code-mode/code-mode.test.ts (110 tests) 46025ms
+ ✓ src/tools/read-file.test.ts (160 tests) 519ms
+ ✓ src/tools/read-file.code-mode.test.ts (7 tests) 64ms
+ Test Files  3 passed (3)
+      Tests  277 passed (277)
+   Start at  15:44:56
+   Duration  58.93s (transform 9.85s, setup 31ms, collect 11.55s, tests 46.61s, environment 0ms, prepare 107ms)
+Exit code 0
