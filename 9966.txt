@@ -1,0 +1,64 @@
+Qwen Code  #9966  |  Linux ARM64  |  f168e2168eed baseline
+$ bash .qwen/e2e-tests/engineer/run-probe.sh 9966
+Rendered frame at position 11:
+row 6   │
+row 7   │
+row 8   │
+row 9   │
+row 10   │
+row 11   │
+... first 2 lines hidden ...   █
+third   █
+Press ctrl-s to show more lines
+position | hint | frame rows / budget
+       0 | no   | 8 / 8
+       1 | no   | 8 / 8
+       2 | no   | 8 / 8
+       3 | yes  | 9 / 8
+       4 | yes  | 9 / 8
+       5 | yes  | 9 / 8
+       6 | yes  | 9 / 8
+       7 | yes  | 9 / 8
+       8 | yes  | 9 / 8
+       9 | yes  | 9 / 8
+      10 | yes  | 9 / 8
+      11 | yes  | 9 / 8
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  15:44:02
+   Duration  8.45s (transform 3.26s, setup 130ms, collect 4.90s, tests 3.13s, environment 0ms, prepare 52ms)
+
+Qwen Code  #9966  |  Linux ARM64  |  f168e2168eed + local patch
+$ bash .qwen/e2e-tests/engineer/run-probe.sh 9966
+Rendered frame at position 11:
+row 7   │
+row 8   │
+row 9   │
+row 10   │
+row 11   │
+... first 2 lines hidden ...   █
+third   █
+Press ctrl-s to show more lines
+position | hint | frame rows / budget
+       0 | no   | 8 / 8
+       1 | no   | 8 / 8
+       2 | no   | 8 / 8
+       3 | yes  | 8 / 8
+       4 | yes  | 8 / 8
+       5 | yes  | 8 / 8
+       6 | yes  | 8 / 8
+       7 | yes  | 8 / 8
+       8 | yes  | 8 / 8
+       9 | yes  | 8 / 8
+      10 | yes  | 8 / 8
+      11 | yes  | 8 / 8
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  16:12:21
+   Duration  11.68s (transform 4.61s, setup 176ms, collect 6.67s, tests 4.32s, environment 0ms, prepare 88ms)
+MainContent, VirtualizedList and ScrollableList
+ Test Files  3 passed (3)
+      Tests  103 passed (103)
+Live resize and one-row items
+ Test Files  1 passed (1)
+      Tests  2 passed (2)

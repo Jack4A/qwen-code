@@ -1,0 +1,33 @@
+Qwen Code  #13704  |  Linux ARM64  |  f168e2168eed baseline
+$ bash .qwen/e2e-tests/engineer/run-probe.sh 13704
+Injected probe exception (simulated):
+Command failed: vendor/ripgrep/arm64-linux/rg --version
+<jemalloc>: Unsupported system page size
+memory allocation of 160 bytes failed
+Observed CLI warning:
+Ripgrep not available: Command failed: vendor/ripgrep/arm64-linux/rg --version
+<jemalloc>: Unsupported system page size
+memory allocation of 160 bytes failed. Falling back to built-in grep.
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  15:43:07
+   Duration  306ms (transform 97ms, setup 65ms, collect 26ms, tests 8ms, environment 0ms, prepare 40ms)
+userStartupWarnings.test.ts
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+
+Qwen Code  #13704  |  Linux ARM64  |  f168e2168eed + local patch
+$ bash .qwen/e2e-tests/engineer/run-probe.sh 13704
+Injected probe exception (simulated):
+Command failed: vendor/ripgrep/arm64-linux/rg --version
+<jemalloc>: Unsupported system page size
+memory allocation of 160 bytes failed
+Observed CLI warning:
+Ripgrep could not run. Falling back to built-in grep. Install a working rg on PATH for faster searches.
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  16:11:32
+   Duration  669ms (transform 249ms, setup 60ms, collect 175ms, tests 11ms, environment 0ms, prepare 92ms)
+userStartupWarnings.test.ts
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
