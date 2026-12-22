@@ -1,0 +1,43 @@
+qwen-code #13910 + #14455 | Linux ARM64 | f168e2168eed
+$ vitest run src/memory/indexer{,-persistence}.test.ts --maxWorkers=1 --coverage.enabled=false
+ ✓ src/memory/indexer.test.ts (39 tests) 789ms
+ ❯ src/memory/indexer-persistence.test.ts (4 tests | 4 failed) 26ms
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 39 passed (43)
+   Start at  20:54:54
+   Duration  1.80s (transform 403ms, setup 47ms, collect 566ms, tests 815ms, environment 0ms, prepare 92ms)
+
+$ node --import tsx "$LOGS/writer-probe.mjs"
+Node v22.24.0 | src/memory/indexer.ts | persisted MEMORY.md
+Encoded target: 36 | Description: 24 | Budget: 150
+project | title=81 | length=150 | hook=kept | link=verified
+project | title=108 | length=150 | hook=absent | link=verified
+project | title=120 | length=162 | hook=absent | link=verified
+user    | title=81 | length=150 | hook=kept | link=verified
+user    | title=108 | length=150 | hook=absent | link=verified
+user    | title=120 | length=162 | hook=absent | link=verified
+#13910 over budget: 2/6 | #14455 missing description: 4/6
+
+qwen-code #13910 + #14455 | Linux ARM64 | f168e2168eed + patch
+$ vitest run src/memory/indexer{,-persistence}.test.ts --maxWorkers=1 --coverage.enabled=false
+ ✓ src/memory/indexer.test.ts (39 tests) 645ms
+ ✓ src/memory/indexer-persistence.test.ts (4 tests) 26ms
+ Test Files  2 passed (2)
+      Tests  43 passed (43)
+   Start at  21:03:54
+   Duration  1.58s (transform 310ms, setup 31ms, collect 453ms, tests 671ms, environment 0ms, prepare 118ms)
+
+$ node --import tsx "$LOGS/writer-probe.mjs"
+Node v22.24.0 | src/memory/indexer.ts | persisted MEMORY.md
+Encoded target: 36 | Description: 24 | Budget: 150
+project | title=81 | length=150 | hook=kept | link=verified
+project | title=108 | length=150 | hook=kept | link=verified
+project | title=120 | length=150 | hook=kept | link=verified
+user    | title=81 | length=150 | hook=kept | link=verified
+user    | title=108 | length=150 | hook=kept | link=verified
+user    | title=120 | length=150 | hook=kept | link=verified
+#13910 over budget: 0/6 | #14455 missing description: 0/6
+
+$ vitest run src/memory/ --maxWorkers=1 --coverage.enabled=false
+ Test Files  65 passed (65)
+      Tests  1557 passed | 1 skipped (1558)
