@@ -1,0 +1,126 @@
+Qwen Code PR #21976 | Linux ARM64 | Node v22.24.0
+Before cdeb3c1dedc68770496e46cf8b33a6c030763f6b
+After  575d7b413d824abc9a5fbb55cc975eab02ddc35c
+
+Local verification of the team-memory writer
+Four temporary reference topics share the same description. The name of a.md
+is 120 UTF-16 units long. The three other names are Secondary. Input files
+match across the two runs. Here is a.md in full.
+
+---
+type: reference
+name: Release planning and deployment guidance for teams maintaining shared tools deployment-configuration-validation-handbook
+description: Release checklist notes.
+---
+Body.
+
+I called rebuildTeamAutoMemoryIndex(project) twice per workspace and compared
+the returned strings and saved files. The CLI screenshots display those
+files using shell mode. The CLI does not offer a direct rebuild command.
+
+Before, 126 units
+- [Release planning and deployment guidance for teams maintaining shared tools…](a.md) — Release checklist notes. (also: b.md)
+
+After, 141 units
+- [Release planning and deployment guidance for teams maintaining shared tools…](a.md) — Release checklist notes. (also: b.md, release-v2.md)
+
+I ran the commands below in packages/core. The newly added test file is
+byte-identical in the two runs. All pre-existing tests are unchanged.
+
+$ node ../../node_modules/vitest/vitest.mjs run --maxWorkers=1 --coverage.enabled=false src/memory/indexer-team-links.test.ts
+Before
+Test Files  1 failed (1)
+Tests  2 failed | 1 passed (3)
+Duration  1.94s (transform 741ms, setup 111ms, collect 1.06s, tests 20ms, environment 0ms, prepare 174ms)
+× reuses title slack without losing links or reordering [ 'b.md', 'cccccccccc.md', …(1) ] 16ms
+× reuses title slack without losing links or reordering [ 'bbbbbbbbbbbbbbbb.md', 'c.md' ] 2ms
+✓ reuses title slack without losing links or reordering [ 'bbbbbbbbbbbbbbbbbbbbbbbb.md', …(1) ] 1ms
+
+$ node ../../node_modules/vitest/vitest.mjs run --maxWorkers=1 --coverage.enabled=false src/memory/indexer.test.ts src/memory/indexer-persistence.test.ts src/memory/indexer-team-links.test.ts
+After
+Test Files  3 passed (3)
+Tests  46 passed (46)
+Duration  5.64s (transform 1.09s, setup 124ms, collect 1.75s, tests 1.77s, environment 0ms, prepare 479ms)
+
+All memory tests in one process group, after plugging in the machine
+$ taskset -c 4-7 node ../../node_modules/vitest/vitest.mjs run --maxWorkers=1 --coverage.enabled=false src/memory/ --silent=false
+Test Files  66 passed (66)
+Tests  1560 passed | 1 skipped (1561)
+Duration  91.49s (transform 10.77s, setup 333ms, collect 57.74s, tests 20.10s, environment 8ms, prepare 3.61s)
+
+Cold-scan samples from the full suite
+| topics | best of 5 | median | worst of 5 | share of budget | fast result inside budget? |
+| --- | --- | --- | --- | --- | --- |
+| 200 | 12.6 ms | 14.6 ms | 22.2 ms | 14.6% | yes |
+| 500 | 46.4 ms | 49.1 ms | 52.4 ms | 49.1% | yes |
+| 1000 | 87.9 ms | 104.1 ms | 104.6 ms | 104.1% | no |
+The pass condition uses the best of five and a 125 ms ceiling at 1,000
+topics. The table's last column uses the separate 100 ms turn budget.
+A pass does not mean every sample met that turn budget.
+
+Earlier attempts and timing variability
+The first suite had one cold-scan timing failure at 500 topics (127.7 ms
+against 100 ms). An isolated attempt took 222.0 ms at 1,000 topics against
+125 ms. An interrupted run recorded 115.8 ms at 500 topics. An additional
+single-file run measured 100.006 ms at 500 topics. The subsequent suite
+passed the timing check, but eight file-discovery assertions failed with
+an ancestor .git marker in the temporary directory. The final run used
+an isolated temporary root outside any repository. An earlier run there
+passed the 8 discovery checks but took 169.8 ms at 1,000 topics.
+One single-file run measured 125.3 ms at 1,000 topics. Test sources, runner
+classification and time limits were unchanged. Running everything in
+one invocation on CPUs 4-7 still hit 164.3 ms and 166.0 ms on the cold scan.
+The latter attempt used a 64 MiB V8 semi-space and disabled file parallelism.
+A separate timing run on battery measured 192.9 ms and a two-core trial
+timed out on both revisions (141.2 and 148.3 ms). The final full run used
+default Node memory settings and the original local timing thresholds.
+
+Standalone timing measurements after connecting power
+Same CPU affinity, test file and local limits for both revisions. The
+timings fluctuate. The host reported both charging and discharging during verification.
+These runs do not establish a change in performance.
+$ taskset -c 4-7 node ../../node_modules/vitest/vitest.mjs run --maxWorkers=1 --coverage.enabled=false --silent=false src/memory/recall-scan-latency.test.ts
+
+Previous revision
+Test Files  1 passed (1)
+Tests  14 passed (14)
+Duration  3.56s (transform 1.38s, setup 23ms, collect 1.97s, tests 1.35s, environment 0ms, prepare 37ms)
+| topics | best of 5 | median | worst of 5 | share of budget | fast result inside budget? |
+| --- | --- | --- | --- | --- | --- |
+| 200 | 15.5 ms | 15.9 ms | 24.7 ms | 15.9% | yes |
+| 500 | 42.6 ms | 50.3 ms | 57.8 ms | 50.3% | yes |
+| 1000 | 81.0 ms | 88.5 ms | 98.5 ms | 88.5% | yes |
+
+Candidate
+Test Files  1 passed (1)
+Tests  14 passed (14)
+Duration  3.55s (transform 1.34s, setup 44ms, collect 1.90s, tests 1.42s, environment 0ms, prepare 32ms)
+| topics | best of 5 | median | worst of 5 | share of budget | fast result inside budget? |
+| --- | --- | --- | --- | --- | --- |
+| 200 | 11.2 ms | 13.3 ms | 18.6 ms | 13.3% | yes |
+| 500 | 41.2 ms | 45.6 ms | 48.3 ms | 45.6% | yes |
+| 1000 | 92.5 ms | 99.5 ms | 104.5 ms | 99.5% | yes |
+
+From the workspace root
+$ npm run build && npm run bundle && npm run typecheck
+build passed
+bundle passed
+typecheck passed
+
+Independent compiled writer verification
+PASS slack title=76 hook=24 length=141 links=["b.md","cccccccccc.md"]
+PASS prior-long title=76 hook=24 length=147 links=["bbbbbbbbbbbbbbbb.md","c.md"]
+PASS release title=76 hook=24 length=141 links=["b.md","release-v2.md"]
+PASS full title=100 hook=24 length=150 links=["b.md"]
+PASS skip-long title=76 hook=24 length=135 links=["b.md","dddd.md"]
+PASS exact title=76 hook=24 length=150 links=["b.md","ccccccccccccccccccc.md"]
+PASS one-over title=76 hook=24 length=126 links=["b.md"]
+PASS encoded title=76 hook=24 length=136 links=["b.md","c%20x.md"]
+8/8 passed. Compiled team writer, repeated disk reads, topic integrity and standalone formatter verified.
+
+Separate local differential check
+{ total: 8640, extended: 236 }
+The matrix varies title lengths, Unicode, descriptions, primary path lengths
+and sibling order. Default formatter output matched byte for byte. Each
+changed fitted line retained the same primary link, description and previously
+listed paths in order, then gained at least one whole path.
