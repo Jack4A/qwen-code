@@ -1,0 +1,21 @@
+PR #21951 | ec14ffaadd09 | Linux aarch64 | v22.24.0
+ripgrep 15.0.0 from dist/vendor on PATH; built-in retry disabled
+
+Real rg exit=2   debug=1   startup UI=True
+Exact warning lines on stderr=1   probe stderr in stderr/TUI=False   debug record with stderr=True
+CLI: Ripgrep could not run. Falling back to built-in grep. Install a working rg on PATH for faster searches.
+LOG: [STARTUP_WARNINGS] Ripgrep availability check failed Error: Command failed: rg --json --no-messages --path-separator / --ignore-case --regexp ^qwen-ripgrep-probe$ --threads 4 -- -
+rg: unrecognized flag --qwen-review-21951-invalid-option
+Rendered startup screen warning count: 1
+PASS
+
+Real rg exit=2   debug=0   startup UI=True
+Exact warning lines on stderr=1   probe stderr in stderr/TUI=False   debug record with stderr=False
+CLI: Ripgrep could not run. Falling back to built-in grep. Install a working rg on PATH for faster searches.
+Rendered startup screen warning count: 1
+PASS
+
+Real rg exit=0   debug=1   startup UI=True
+Exact warning lines on stderr=0   probe stderr in stderr/TUI=False   debug record with stderr=False
+Rendered startup screen warning count: 0
+PASS

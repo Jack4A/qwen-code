@@ -1,0 +1,24 @@
+Linux ARM64. 110 x 24 PTY. Terminal buffer enabled. 500-line shell cap.
+Run seq 1 240, type eight characters, erase them, then press Ctrl-S twice.
+Full clears count the Ink clear-screen sequence. CSI 2K erases one line.
+
+CLI qc-index cdeb3c1dedc6
+Settled output before typing: rows 223..239, hint=True
+After 8 unsent keys: rows 223..239, hint=True
+initial clears: 1 typing clears: 0 CSI 2J: 0 CSI 2K: 216 frames: 9 bytes: 12031
+Empty composer: rows 223..239, hint=True
+Ctrl-S expanded: rows 223..240, hint=False full clears: 0
+raw hint: 0 output frames: 2
+Ctrl-S collapsed: rows 223..239, hint=True full clears: 0
+raw hint: 2 output frames: 4
+PASS: verified measured states
+CLI qc-9966 5e12dc1dddb5
+Settled output before typing: rows 224..240, hint=True
+After 8 unsent keys: rows 224..240, hint=True
+initial clears: 1 typing clears: 0 CSI 2J: 0 CSI 2K: 216 frames: 9 bytes: 13895
+Empty composer: rows 224..240, hint=True
+Ctrl-S expanded: rows 223..240, hint=False full clears: 0
+raw hint: 0 output frames: 2
+Ctrl-S collapsed: rows 224..240, hint=True full clears: 0
+raw hint: 1 output frames: 3
+PASS: verified measured states
