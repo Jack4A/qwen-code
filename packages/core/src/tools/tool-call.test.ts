@@ -163,6 +163,64 @@ describe('ToolCallTool', () => {
     ).not.toThrow();
   });
 
+  it.each([
+    {
+      reason: 'nested envelope',
+      envelope: {
+        arguments: {
+          name: 'deferred_target',
+          arguments: { prompt: 'private prompt' },
+        },
+      },
+      keys: '[arguments]',
+    },
+    {
+      reason: 'extra top-level field',
+      envelope: {
+        name: 'deferred_target',
+        arguments: { prompt: 'private prompt' },
+        unexpected: 'private top-level value',
+      },
+      keys: '[name, arguments, unexpected]',
+    },
+    {
+      reason: 'serialized nested envelope',
+      envelope: {
+        arguments:
+          '{"name":"deferred_target","arguments":{"prompt":"private prompt"}}',
+      },
+      keys: '[arguments]',
+    },
+    {
+      reason: 'non-object envelope',
+      envelope: null as unknown as Record<string, unknown>,
+      keys: '[]',
+    },
+  ])(
+    'attributes a $reason refusal to the tool_call envelope',
+    async ({ envelope, keys }) => {
+      const result = await resolveDeferredToolCall(makeRegistry(), envelope);
+
+      expect(result).toMatchObject(
+        refusal(ToolErrorType.INVALID_TOOL_PARAMS, 'rejected its envelope'),
+      );
+      expect(result).not.toHaveProperty('tool');
+      expect(result).not.toHaveProperty('targetName');
+      if ('error' in result) {
+        expect(result.error.message).toContain('"name"');
+        expect(result.error.message).toContain('"arguments"');
+        expect(result.error.message).toContain('only top-level fields');
+        expect(result.error.message).toContain(
+          `received top-level keys: ${keys}`,
+        );
+        expect(result.error.message).not.toContain('params must');
+        expect(result.error.message).not.toContain('deferred_target');
+        expect(result.error.message).not.toContain('private prompt');
+        expect(result.error.message).not.toContain('private top-level value');
+      }
+    },
+  );
+
   it('refuses direct execution outside the scheduler', async () => {
     const result = await new ToolCallTool()
       .build({ name: 'deferred_tool', arguments: {} })
